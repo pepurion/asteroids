@@ -1,6 +1,7 @@
 import pygame
 
 from constants import *
+from player import Player
 from logger import log_state
 
 def main():
@@ -10,6 +11,13 @@ def main():
 
     pygame.init()
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
+
+    updatable = pygame.sprite.Group()
+    drawable = pygame.sprite.Group()
+
+    Player.containers = (updatable, drawable)
+    player = Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2)
+
     clock = pygame.time.Clock()
     dt = 0.0
 
@@ -20,6 +28,10 @@ def main():
                 return
             
         screen.fill("black")
+
+        updatable.update(dt)
+        for sprite in drawable:
+            sprite.draw(screen)
 
         pygame.display.flip()
         dt = clock.tick(60) / 1000
