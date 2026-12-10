@@ -23,13 +23,15 @@ class Player(CircleShape):
         pygame.draw.polygon(screen, "white", self.triangle(), LINE_WIDTH)
 
     def update(self, dt: float) -> None:
-        keys = pygame.key.get_pressed()
+        self.move(dt)
         self.shoot_timer -= dt
 
+        keys = pygame.key.get_pressed()
+
         if keys[pygame.K_w]:
-            self.move(dt)
+            self.accelerate(dt)
         if keys[pygame.K_s]:
-            self.move(-dt)
+            self.accelerate(-dt)
 
         if keys[pygame.K_a]:
             self.rotate(-dt)
@@ -42,8 +44,12 @@ class Player(CircleShape):
     def rotate(self, dt: float) -> None:
         self.rotation += PLAYER_TURN_SPEED * dt
 
+    def accelerate(self, dt) -> None:
+        self.velocity += pygame.Vector2(0, 1).rotate(self.rotation) * (PLAYER_ACCELERATION * dt)
+
     def move(self, dt) -> None:
-        self.position += pygame.Vector2(0, 1).rotate(self.rotation) * (PLAYER_SPEED * dt)
+        self.velocity = self.velocity / (FRICTION/10 * dt + 1)
+        self.position += self.velocity
 
     def shot(self) -> None:
         if self.shoot_timer > 0:

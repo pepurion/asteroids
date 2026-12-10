@@ -10,5 +10,4 @@ wheels/
 .venv
 
 # Logger
-game_state.jsonl
-game_events.jsonl
+logs/
