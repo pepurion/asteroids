@@ -2,7 +2,7 @@ import pygame
 import random
 
 from constants import *
-from circleshape import CircleShape
+from objects.circleshape import CircleShape
 from logger import log_event
 
 
@@ -24,8 +24,10 @@ class Asteroid(CircleShape):
         log_event("asteroid_split")
         new_radius = self.radius - ASTEROID_MIN_RADIUS
 
-        asteroid1 = Asteroid(self.position.x, self.position.y, new_radius)
-        asteroid2 = Asteroid(self.position.x, self.position.y, new_radius)
+        new_asteroids = [
+            Asteroid(self.position.x, self.position.y, new_radius),
+            Asteroid(self.position.x, self.position.y, new_radius)
+        ]
 
-        asteroid1.velocity = self.velocity.rotate(random.uniform(20, 50)) * 1.2
-        asteroid2.velocity = self.velocity.rotate(random.uniform(-20, -50)) * 1.2
+        new_asteroids[0].velocity = self.velocity.rotate(random.uniform(20, 50)) * 1.2
+        new_asteroids[1].velocity = self.velocity.rotate(random.uniform(-20, -50)) * 1.2

@@ -1,9 +1,11 @@
 import inspect
 import json
 import math
+import os
 from datetime import datetime
 from typing import NotRequired, TypedDict
 
+from constants import FPS
 
 class SpriteInfo(TypedDict):
     type: str
@@ -20,8 +22,7 @@ class GroupInfo(TypedDict):
 
 __all__ = ["log_state", "log_event"]
 
-_FPS = 60
-_MAX_SECONDS = 16
+_MAX_SECONDS = 30
 _SPRITE_SAMPLE_LIMIT = 10  # Maximum number of sprites to log per group
 
 _frame_count = 0
@@ -34,12 +35,12 @@ def log_state() -> None:
     global _frame_count, _state_log_initialized
 
     # Stop logging after `_MAX_SECONDS` seconds
-    if _frame_count > _FPS * _MAX_SECONDS:
+    if _frame_count > FPS * _MAX_SECONDS:
         return
 
     # Take a snapshot approx. once per second
     _frame_count += 1
-    if _frame_count % _FPS != 0:
+    if _frame_count % FPS != 0:
         return
 
     now = datetime.now()
@@ -127,7 +128,7 @@ def log_state() -> None:
 
     # New log file on each run
     mode = "w" if not _state_log_initialized else "a"
-    with open("game_state.jsonl", mode) as f:
+    with open(os.path.join("logs", "game_state.jsonl"), mode) as f:
         f.write(json.dumps(entry) + "\n")
 
     _state_log_initialized = True
@@ -147,7 +148,7 @@ def log_event(event_type: str, **details: object) -> None:
     }
 
     mode = "w" if not _event_log_initialized else "a"
-    with open("game_events.jsonl", mode) as f:
+    with open(os.path.join("logs", "game_events.jsonl"), mode) as f:
         f.write(json.dumps(event) + "\n")
 
     _event_log_initialized = True

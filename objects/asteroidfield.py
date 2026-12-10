@@ -2,7 +2,7 @@ import random
 from collections.abc import Callable
 
 import pygame
-from asteroid import Asteroid
+from objects.asteroid import Asteroid
 from constants import *
 
 Edge = tuple[pygame.Vector2, Callable[[float], pygame.Vector2]]

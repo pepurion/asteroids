@@ -1,7 +1,7 @@
 import pygame
 
 from constants import *
-from circleshape import CircleShape
+from objects.circleshape import CircleShape
 
 
 class Shot(CircleShape):
