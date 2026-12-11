@@ -3,6 +3,7 @@ import random
 
 from constants import *
 from objects.circleshape import CircleShape
+from objects.debris import Debris
 from logger import log_event
 
 
@@ -18,6 +19,9 @@ class Asteroid(CircleShape):
 
     def split(self) -> None:
         self.kill()
+        for i in range(self.radius // 2):
+            debris = Debris(self.position.x, self.position.y, self.radius)
+
         if self.radius <= ASTEROID_MIN_RADIUS:
             return
 

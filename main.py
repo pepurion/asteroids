@@ -3,7 +3,7 @@ import sys
 import os
 
 from constants import *
-from objects import Player, Shot, Asteroid, AsteroidField
+from objects import Player, Shot, Asteroid, AsteroidField, Debris
 from logger import log_state, log_event
 
 def main():
@@ -32,6 +32,7 @@ def main():
 
     Asteroid.containers = (asteroids, updatable, drawable)
     AsteroidField.containers = (updatable)
+    Debris.containers = (updatable, drawable)
     asteroid_field = AsteroidField()
 
     clock = pygame.time.Clock()
